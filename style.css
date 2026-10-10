@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------
-   Iraklis Bournazos — personal site
+   Mai Ngoc Nguyen — personal site
    One stylesheet for the whole site. Edit colours here, once.
    --------------------------------------------------------------- */
 
@@ -124,6 +124,8 @@ section:first-of-type { border-top: none; }
   gap: 40px;
   align-items: start;
 }
+
+.hero-grid.no-photo { grid-template-columns: 1fr; }
 
 .portrait {
   width: 148px;
@@ -553,6 +555,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   border-bottom: 1.5px solid var(--text);
 }
 
+.cv-head.no-photo { grid-template-columns: 1fr 84px; }
+
 .cv-photo {
   width: 118px; height: 118px;
   border-radius: 6px;
@@ -589,7 +593,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 }
 .cv-contact a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-/* the QR encodes https://iraklis-bournazos.github.io — it is the "Personal page" link */
+/* the QR encodes https://mai-ngoc-nguyen.github.io — it is the "Personal page" link */
 .cv-qr {
   display: flex;
   flex-direction: column;
@@ -699,6 +703,7 @@ ul.tight li { margin-bottom: 3px; }
 
 @media screen and (max-width: 640px) {
   .cv-head { grid-template-columns: 84px 1fr; gap: 16px; }
+  .cv-head.no-photo { grid-template-columns: 1fr; }
   /* the photo must shrink with its column, or it overflows onto the text */
   .cv-photo { width: 84px; height: 84px; }
   .cv-id h1 { font-size: 1.5rem; }
@@ -887,6 +892,7 @@ ul.cols2 li { break-inside: avoid; }
 /* print: a smaller photo shortens the tallest unbreakable block on the page */
 @media print {
   .cv-head { grid-template-columns: 104px 1fr; gap: 20px; }
+  .cv-head.no-photo { grid-template-columns: 1fr; }
   .cv-photo { width: 104px; height: 104px; }
   ul.cols2 { columns: 2; column-gap: 22px; }
 }
@@ -943,7 +949,7 @@ section[id],
 }
 
 /* the institution name in an education entry — bold and full-strength inside the
-   otherwise-muted sub line, so KTH and NTUA read at a glance */
+   otherwise-muted sub line, so institutions read at a glance */
 .cv-sub b { font-weight: 600; color: var(--text); }
 .edu-item .where b { font-weight: 600; color: var(--text); }
 @media print { .cv-sub b { color: #000 !important; } }

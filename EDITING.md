@@ -7,7 +7,7 @@ Everything you can edit lives in `content/`. You never touch HTML.
 1. Open a file in `content/` and change the words.
 2. Run the build:
    ```bash
-   cd ~/Desktop/"Job finder "/personal-site
+   cd ~/Documents/00_Obsidian/Obsidian/00_Github/MaiNguyen.github.io
    python3 build.py
    ```
 3. Look at it: `open index.html`
@@ -35,7 +35,7 @@ Every file has two parts, separated by `---` lines:
 ```markdown
 ---
 title: Municipal-scale net load forecasting for Norway
-meta: MSc thesis · rebase.energy & KTH · 2026
+meta: Principal Investigator · DAV Academic Forum · 2026
 summary: >
   This short text is what appears on the FRONT PAGE card.
 tags: [Python, LightGBM, Elhub AMI]

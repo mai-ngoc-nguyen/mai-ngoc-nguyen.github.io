@@ -1,13 +1,17 @@
-## Power Systems & Energy Engineering
+## Diplomacy & Policy Research
 
-**Focus:** Renewable Energy Systems, Power System Analysis, Energy Storage, Distributed Energy Resources, Electricity Markets & Regulation, Smart Grids, Electromobility, Resilient Power Systems.
+**Focus:** Policy Analysis, Research Writing, Middle Power Diplomacy, EU Digital Norms, Higher Education Policy, Global Governance.
 
-My background spans multiple layers of the energy system — from power electronics, electrical machines and drives to power system analysis, wind energy systems, electricity markets, forecasting and optimization.
+I lead and contribute to research projects on how international norms, diplomacy and security choices shape Vietnam's position in a fragmented world, presenting at academic forums and international conferences.
 
-## Data-Driven Modeling, Machine Learning & Optimization
+## Development Cooperation & Sustainability
 
-**Focus:** Machine Learning, Forecasting, Optimization, Computational Methods, Simulation.
+**Focus:** Sustainable Agriculture, Climate Finance, Agri-Photovoltaics, Coffee Value Chains, Stakeholder Engagement, TOR & Contract Negotiation.
 
-I work with end-to-end forecasting and modeling pipelines, including feature engineering, machine learning models, probabilistic and quantile forecasting, conformal calibration, time-series validation and model evaluation.
+At GIZ Vietnam I worked on technical projects linking public-sector and international development partners, from cost estimation and Terms of Reference to policy monitoring and translation of technical dossiers.
 
-I also work with mathematical optimization and simulation methods, including linear programming, stochastic approaches and Monte Carlo methods.
+## Public Diplomacy & Youth Leadership
+
+**Focus:** Event Organization, Diplomatic Protocols, Public Diplomacy Programming, Bilateral & Multilateral Negotiation, Youth Education.
+
+From programs at the American Center of the U.S. Embassy to founding FinLit, a financial literacy program for Vietnamese students, I organize events and initiatives that bring people and institutions together.

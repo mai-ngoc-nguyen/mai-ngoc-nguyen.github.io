@@ -1,23 +1,16 @@
 ---
 entries:
-  - when: Aug 2024 — Jun 2026
-    title: MSc, Electric Power Engineering (120 ECTS)
-    where: KTH Royal Institute of Technology · Stockholm
+  - when: Oct 2022 — Jul 2026
+    title: Bachelor in International Relations
+    where: Diplomatic Academy of Vietnam · Hanoi
     note: >
-      Power System Analysis, Wind Power Systems, Power System Planning, Electricity Market Analysis, Computer Applications & Machine Learning in Electric Power Systems, Electricity Pricing & Emissions, Communication & Control in Electric Power Systems, Power Grid Technology & Substation Design. Degree project carried
-      out at rebase.energy.
+      GPA 3.89/4.0, ranked 5th in class. Academy's Excellence Award for Outstanding Students.
+      Policy analysis, research writing, bilateral & multilateral negotiation and diplomatic protocols.
 
-  - when: Dec 2018 — Apr 2024
-    title: Diploma, Electrical and Computer Engineering (300 ECTS)
-    where: National Technical University of Athens · Athens
+  - when: Sep 2019 — May 2022
+    title: Major in Mathematics
+    where: Nguyen Tat Thanh High School for the Gifted · Yen Bai
     note: >
-      Five-year integrated degree, 300 ECTS, major in electric power & energy systems. Thesis on wind turbine energy
-      forecasting with machine learning and meta-learning methods, at the Electric Devices
-      and Decision Systems Lab.
-
-  - when: Sep 2021 — Apr 2024
-    title: Minor, Leadership and Management (30 ECTS)
-    where: American College of Greece · Athens
-    note: >
-      Taken alongside the NTUA diploma on a merit scholarship for academic excellence.
+      GPA 8.9/10 (Excellent Student). Gold Medal in Chess; Silver Medal in the Asian
+      International Mathematical Olympiad (AIMO).
 ---

@@ -1,151 +1,139 @@
 ---
-name: Iraklis Bournazos
-tagline: Electrical & Computer Engineer — Electric Power Engineer 
-location: Råsundavägen 106, 169 50 Solna, Sweden
-email: bournazosiraklis@gmail.com
-phone: "+46 70 498 45 95"
-linkedin: linkedin.com/in/iraklis-bournazos
-github: github.com/Iraklis-Bournazos
-site: iraklis-bournazos.github.io
+name: Mai Ngoc Nguyen
+tagline: International Relations — Diplomatic Academy of Vietnam
+location: Hanoi, Vietnam
+email: ngngocmai192.work@gmail.com
+linkedin: linkedin.com/in/ngngocmai192
+site: mai-ngoc-nguyen.github.io
 
 summary: >
-  Electrical and Computer Engineer from the National Technical University of Athens (NTUA) with a Master of Science in Electric Power Engineering from KTH Royal Institute of Technology. I work at the intersection of power systems, electricity markets, forecasting and machine learning, combining physical understanding of energy systems with data-driven methods. My focus is on turning complex energy-system behaviour into rigorous, practical and deployable solutions, with a methodical and application-oriented approach to making power systems smarter, more efficient and ready for the energy transition.
+  Top 5 International Relations graduate from the **Diplomatic Academy of Vietnam** (GPA: **3.89/4.0**) with extensive cross-sector experience spanning multilateral diplomacy, technical development cooperation, and executive enterprise management. Proven track record in high-level policy research (**Principal Investigator** on EU digital norms and East Asian higher education), public diplomacy programming at the **U.S. Embassy in Hanoi**, sustainable agriculture policy at **GIZ Vietnam**, and non-profit youth leadership reaching over **2,000 students**.
 
 experience:
-  - when: Jun 2026 — Sep 2026
-    role: Junior Data Scientist
-    org: rebase.energy
-    place: Stockholm, Sweden
+  - when: Oct 2025 — Apr 2026
+    role: Technical Intern
+    org: GIZ Vietnam (Deutsche Gesellschaft für Internationale Zusammenarbeit)
+    place: Hanoi, Vietnam
     bullets:
-      - Built an end-to-end, leakage-safe imbalance volume forecasting pipeline
-        for Swedish bidding zones, with dedicated models across forecast horizons.
-      - Developed probabilistic forecasts using quantile regression and conformal
-        calibration, together with directional and extreme-imbalance probabilities.
-      - Built per-horizon feature-selection and analysis pipelines across NWP,
-        intraday and day-ahead market data, and integrated transformer-based
-        time-series foundation models as forecasting signals.
+      - Executed 4 technical projects in collaboration with stakeholders from the public
+        sector to international development partners.
+      - Managed contract negotiations, Terms of Reference (TOR), partner engagement, and
+        cost estimation frameworks.
+      - Conducted in-depth research on sustainable coffee value chains, agri-photovoltaics,
+        climate finance, and agricultural policy in Vietnam.
+      - Monitored key policy developments and translated complex technical dossiers for
+        bilateral stakeholders.
 
-  - when: Jan 2026 — May 2026
-    role: MSc Thesis Project
-    org: rebase.energy
-    place: Stockholm, Sweden
+  - when: Mar 2024 — Nov 2025
+    role: Intern – Public Diplomacy Section (American Center)
+    org: The United States Embassy in Hanoi
+    place: Hanoi, Vietnam
     bullets:
-      - Designed and implemented a machine learning framework for
-        day-ahead net load forecasting across 350 Norwegian municipalities, using
-        LightGBM, CatBoost, XGBoost and ensemble modelling.
-      - Investigated behind-the-meter solar PV penetration and grid observability, with
-        the findings established through a controlled synthetic experiment.
-      - Built the preprocessing and feature pipelines, with residual analysis, bias
-        correction and drift handling for robustness under changing conditions.
+      - "Core member of the American Center team; organized 5 premier programs and events,
+        including the *U.S.–Vietnam Friendship Festival 2025*, the *Panel Discussion on
+        Innovation in FinTech 2025* and the *American English Club 2025*."
+      - Coordinated with American Chamber of Commerce (AmCham) executive members, industry
+        associations, and Vietnam government representatives.
 
-  - when: Nov 2023 — Apr 2024
-    role: Lab & Research Assistant
-    org: Electric Devices and Decision Systems Lab, NTUA
-    place: Athens, Greece
+  - when: Dec 2022 — Jun 2025
+    role: Student Leader / Intern – Faculty of International Politics and Diplomacy
+    org: Diplomatic Academy of Vietnam
+    place: Hanoi, Vietnam
     bullets:
-      - Researched AI techniques for smart grids and power forecasting.
-      - Worked with LSTM, Bi-LSTM, GRU, random forest and XGBoost models for wind power
-        forecasting, and designed stacked meta-learning architectures.
-
-  - when: Sep 2021 — May 2023
-    role: Platform Administrator
-    org: Climate Change Hub
-    place: Athens, Greece
-    bullets:
-      - Contributed to the development of the organisation's platform and integrated
-        climate and energy data from partner organisations.
+      - Assisted faculty lecturers with academic research, documentation, official
+        paperwork, diplomatic event analysis, and media news productions.
+      - "Led the organization of over 10 high-profile diplomatic events, including *The
+        Anniversary of Friendship between Vietnam and Azerbaijan*, the *TH Company Study
+        Tour* and the *DAV Students Official Delegation Visit to the Indian Embassy in Hanoi*."
 
 education:
-  - when: Aug 2024 — Jun 2026
-    degree: MSc, Electric Power Engineering (2-year degree, 120 ECTS)
-    org: KTH Royal Institute of Technology
-    place: Stockholm, Sweden
+  - when: Oct 2022 — Jul 2026
+    degree: Bachelor in International Relations
+    org: Diplomatic Academy of Vietnam
+    place: Hanoi, Vietnam
     notes:
-      - "**Specialisation**: Power System Operation, Planning, Control and
-        Electricity Markets."
-      - "**Relevant coursework**: Power System Analysis, Wind Power Systems, Power
-        System Planning, Electricity Market Analysis, Computer Applications & Machine
-        Learning in Electric Power Systems, Electricity Pricing & Emissions,
-        Communication & Control in Electric Power Systems, Power Grid Technology &
-        Substation Design."
-      - "**Degree project**: *A Municipal-Scale Net Load Forecasting Framework for
-        Norway*."
+      - "**Academic standing**: GPA 3.89/4.0 (ranked 5th in class)."
+      - "**Honors**: Academy's Excellence Award for Outstanding Students of Diplomatic
+        Academy of Vietnam."
+      - "**Skills**: Policy analysis, event organization, research writing, bilateral &
+        multilateral negotiation, diplomatic protocols."
 
-  - when: Dec 2018 — Apr 2024
-    degree: Diploma, Electrical and Computer Engineering (5-year degree, 300 ECTS)
-    org: National Technical University of Athens
-    place: Athens, Greece
+  - when: Sep 2019 — May 2022
+    degree: Major in Mathematics
+    org: Nguyen Tat Thanh High School for the Gifted
+    place: Yen Bai, Vietnam
     notes:
-      - "**Grade**: 8.01/10, approximately top 15% of the cohort."
-      - "**Specialisation**: Electric Power and Energy Systems."
-      - "**Diploma thesis**:  *Wind Turbine Energy Forecasting with Machine Learning
-        and Meta-Learning Methods*."
-
-  - when: Sep 2021 — Apr 2024
-    degree: Minor, Leadership and Management (30 ECTS)
-    org: American College of Greece
-    place: Athens, Greece
-    notes:
-      - "**GPA**: 3.68/4."
+      - "**Academic standing**: GPA 8.9/10.0 (Excellent Student)."
+      - "**Honors & achievements**: Gold Medal in Chess; Silver Medal in Asian
+        International Mathematical Olympiad (AIMO)."
 
 projects:
-  - when: Feb 2026
-    title: Intraday Electricity Price Forecasting & Ensemble Modelling in European
-      Power Markets
-    org: Quantitative Energy Trading Competition · Nitor Energy, Denmark
-    tools: Python, GitHub
+  - when: Sep 2026
+    title: "The Brussels Effect and EU Digital Norms Diffusion Since 2016: Implications for
+      Vietnam as a Middle Power"
+    org: Principal Investigator · 2nd DAV Academic Forum (DAF)
+    text: "Presented at the 2nd DAV Academic Forum: *Vietnam's Strategic Choices: Middle
+      Power Diplomacy in a Fragmented World*."
 
-  - when: Sep 2025 — Jan 2026
-    title: Multicriteria Load Control
-    org: Electric Power Engineering Project · KTH
-    tools: Python, MATLAB, Raspberry Pi, Arduino
+  - when: Aug 2026
+    title: "Japan's Internationalization and Sustainable Development Policies in Higher
+      Education: A National Identity Perspective and the 'Glonacal Agency Heuristic' Model"
+    org: Principal Investigator · ICIS 2026
+    text: "Presented and published at the 2nd International Conference on Innovation and
+      Sustainability: *Internationalisation and Sustainability in Higher Education*."
 
-  - when: Sep 2025 — Jan 2026
-    title: "Complete study for the installation of a large wind farm with BESS in
-      Sweden: optimal sizing, turbine and layout optimisation, grid integration and
-      techno-economic evaluation"
-    org: Wind Power Systems · KTH
-    tools: Python, MATLAB, Excel
+  - when: Jul 2026
+    title: "Talking vs Arming: Diplomatic Visits and Military Spending Amidst Rising
+      Geopolitical Tensions"
+    org: Co-Principal Investigator
+    text: Completed abstract; preparing submission for peer-reviewed journal.
 
-  - when: Mar 2025 — Jun 2025
-    title: Forecasting of Renewable Energy in East England Using Machine Learning
-      Models and Multi-Model Ensemble
-    org: Computer Applications & Machine Learning in Electric Power Systems · KTH
-    tools: Python, GitHub
+  - when: Dec 2026
+    title: "The Use of Unmanned Aerial Vehicles in International Conflicts: Current
+      Practices and Policy Recommendations from a Global Governance Perspective"
+    org: Research Team Member · Academy of Diplomacy Research Project
+    text: Presented and to be published.
 
-  - when: Jan 2025 — Jun 2025
-    title: Deterministic, Stochastic Short-Term and Dynamic Long-Term Hydro Scheduling
-    org: Power System Planning · KTH
-    tools: GAMS
+leadership:
+  - when: Jul 2023 — Jun 2024
+    role: Founder & General Director
+    org: FinLit - Financial Literacy for Vietnamese Students Program
+    bullets:
+      - Organized educational classes, seminars, and extracurricular activities reaching
+        over 2,000 students nationwide with an ~80% measured effectiveness rate.
+      - Successfully pitched and secured 30 Million VND in financial sponsorship from 10
+        corporate and institutional sponsors.
 
-  - when: Aug 2024 — Jan 2025
-    title: "Analysis and modelling of DC, synchronous and induction machines: parameter
-      estimation from lab data, modelling and torque/MTPA analysis"
-    org: Electrical Machines & Drives · KTH
-    tools: MATLAB, Simulink
+  - when: Jul 2023 — Dec 2023
+    role: Head of Content Department
+    org: DAV's Leaders 2023 - Students' Association of DAV
+    bullets:
+      - Engaged 2,000 students, creating a direct impact on 200 student leaders and an
+        indirect organic reach of over 1,000,000 on social media platforms.
 
-  - when: Aug 2024 — Oct 2024
-    title: Design of a Step-Down (Buck) DC-DC Converter
-    org: Power Electronics · KTH
-    tools: MATLAB, PSpice
+  - when: Aug 2021 — Feb 2022
+    role: Project Manager
+    org: YBOER - YenBai Open Educational Resources for Students
+    bullets:
+      - Raised 20 Million VND in sponsorship and organized 3 public educational events
+        attracting 1,000+ registered student accounts and 200 live participants.
 
 skills:
-  - group: Programming & tooling
-    items: Python, MATLAB, GAMS, Octave, Git/GitHub, Modal
-  - group: Data & Machine Learning
-    items: pandas, polars, NumPy, xarray, GeoPandas, scikit-learn, LightGBM, CatBoost,
-      XGBoost, Keras, PyTorch, Hugging Face Chronos, Optuna, conformal prediction (puncc)
-  - group: Power system tools
-    items: pandapower, PowerFactory, Simulink, ARISTO, PSpice, LTspice, PLECS, FEMM, pvlib
-  - group: Energy data
-    items: Elhub, ENTSO-E, Nord Pool, ERA5, SMHI, Kartverket
+  - group: Core competencies
+    items: Policy Analysis & High-Level Research Writing, Bilateral & Multilateral
+      Negotiation & Diplomatic Protocols, Public Diplomacy Programming & Event
+      Organization, Stakeholder Engagement, Contract & TOR Negotiation
 
-languages: "English (fluent, C2) · Greek (native) · French (intermediate, B2) ·
-  Swedish (beginner A2, actively learning)"
+languages: "Vietnamese (native) · English (IELTS 7.5, full professional) · French (DELF B1,
+  intermediate)"
 
 awards:
-  - "Stavros Niarchos Foundation Scholarship for Academic Excellence, 2021–2024"
-  - "Deree Merit Scholarship for Academic Excellence, 2021–2024"
-  - "Award of Democracy and Oratory Award, Model Hellenic Parliament, 2021"
-  - "Elected member of student council, NTUA, 2019–2020"
+  - "**Outstanding Delegate of the UNSC** — International Vietnam Model United Nations
+    Conference (IVMUN 2023)"
+  - "**Top 08 Finalist** — Room XX Debate 2023 with Human Rights topics organized by UNDP"
+  - "**Delegate** — Youth For SDG16 Roundtable: *Towards An Inclusive Climate Future 2023*"
+  - "**Top 05 Student Leaders** — DAV's Leaders 2022 (Faculty of International Politics and
+    Diplomacy Students Community)"
+  - "**Commendation Certificate** — For Outstanding Contributions to Student Union and
+    Student Movements (Academic Year 2022–2023)"
 ---

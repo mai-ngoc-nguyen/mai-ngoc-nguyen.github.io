@@ -1,6 +1,6 @@
 # Personal site
 
-Source for [iraklis-bournazos.github.io](https://iraklis-bournazos.github.io).
+Source for [mai-ngoc-nguyen.github.io](https://mai-ngoc-nguyen.github.io).
 
 ## How to change the text
 

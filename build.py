@@ -16,11 +16,15 @@ from pathlib import Path
 import markdown
 import yaml
 
-SITE_URL = "https://iraklis-bournazos.github.io"
+SITE_URL = "https://mai-ngoc-nguyen.github.io"
+GITHUB_URL = "https://github.com/mai-ngoc-nguyen"
+SITE_OWNER = "Mai Ngoc Nguyen"
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
 OUT_PROJECTS = ROOT / "projects"
+HAS_PHOTO = (ROOT / "img" / "photo.jpg").exists()
+HAS_OG_CARD = (ROOT / "img" / "og-card.png").exists()
 
 MD = markdown.Markdown(extensions=["extra", "smarty", "toc"])
 
@@ -128,7 +132,7 @@ def tags_html(tags, muted=()):
 
 
 def where_html(where):
-    """'KTH Royal Institute of Technology · Stockholm' -> institution bold, city plain."""
+    """'Diplomatic Academy of Vietnam · Hanoi' -> institution bold, city plain."""
     inst, sep, rest = str(where or "").partition("·")
     if not sep:
         return esc(where)
@@ -139,6 +143,10 @@ def page(title, description, body, depth=0, cv_page=False, canon="", head_extra=
     """Wrap body content in the shared page shell."""
     up = "../" * depth
     cls = ' class="cv-page"' if cv_page else ""
+    og_image = (f'<meta property="og:image" content="{SITE_URL}/img/og-card.png">\n'
+                f'<meta name="twitter:card" content="summary_large_image">\n'
+                f'<meta name="twitter:image" content="{SITE_URL}/img/og-card.png">'
+                if HAS_OG_CARD else '<meta name="twitter:card" content="summary">')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -151,14 +159,8 @@ def page(title, description, body, depth=0, cv_page=False, canon="", head_extra=
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{SITE_URL}/{canon}">
-<meta property="og:image" content="{SITE_URL}/img/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iraklis Bournazos — Electrical &amp; Computer Engineer, Electric Power Engineer">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE_URL}/img/og-card.png">
+{og_image}
 <link rel="icon" href="{up}img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png">
 <meta name="theme-color" content="#0f5f52">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,13 +182,13 @@ def page(title, description, body, depth=0, cv_page=False, canon="", head_extra=
 
 <div class="topbar">
   <div class="wrap">
-    <a class="brand" href="{up}index.html">Iraklis Bournazos</a>
+    <a class="brand" href="{up}index.html">{SITE_OWNER}</a>
     <nav class="topnav">
       <a href="{up}index.html#work">Work</a>
       <a href="{up}index.html#background" class="hide-sm">Background</a>
       <a href="{up}cv.html">CV</a>
       <a href="{up}index.html#contact" class="hide-sm">Contact</a>
-      <a href="https://github.com/Iraklis-Bournazos">GitHub</a>
+      <a href="{GITHUB_URL}">GitHub</a>
       <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -206,8 +208,8 @@ def page(title, description, body, depth=0, cv_page=False, canon="", head_extra=
 
 <footer>
   <div class="wrap">
-    <span>Iraklis Bournazos — Stockholm</span>
-    <span><a href="https://github.com/Iraklis-Bournazos">Source on GitHub</a></span>
+    <span>{SITE_OWNER} — Hanoi</span>
+    <span><a href="{GITHUB_URL}/mai-ngoc-nguyen.github.io">Source on GitHub</a></span>
   </div>
 </footer>
 
@@ -267,26 +269,22 @@ def person_schema():
         "@type": "Person",
         "name": cv["name"],
         "url": f"https://{cv['site']}",
-        "image": f"{SITE_URL}/img/og-card.png",
-        "jobTitle": "Electric Power Engineer",
+        "jobTitle": "International Relations",
         "email": f"mailto:{cv['email']}",
         # locality only: the street address stays on the CV, out of structured data
         "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Stockholm",
-            "addressCountry": "SE",
+            "addressLocality": "Hanoi",
+            "addressCountry": "VN",
         },
         "alumniOf": [
             {"@type": "CollegeOrUniversity",
-             "name": "KTH Royal Institute of Technology",
-             "sameAs": "https://www.kth.se/en"},
-            {"@type": "CollegeOrUniversity",
-             "name": "National Technical University of Athens",
-             "sameAs": "https://www.ntua.gr/en/"},
+             "name": "Diplomatic Academy of Vietnam",
+             "sameAs": "https://dav.edu.vn"},
         ],
-        "knowsAbout": ["Power systems", "Electricity markets",
-                       "Energy forecasting", "Machine learning", "Optimization"],
-        "sameAs": [f"https://{cv['github']}", f"https://www.{cv['linkedin']}"],
+        "knowsAbout": ["International relations", "Diplomacy", "Policy research",
+                       "Development cooperation", "Public diplomacy"],
+        "sameAs": [GITHUB_URL, f"https://www.{cv['linkedin']}"],
     }
     return ('<script type="application/ld+json">'
             + json.dumps(data, ensure_ascii=False, indent=2)
@@ -374,8 +372,8 @@ def build_home(projects):
     body = f"""
 <section class="hero">
   <div class="wrap">
-    <div class="hero-grid">
-      <img class="portrait" src="img/photo.jpg" alt="Iraklis Bournazos">
+    <div class="hero-grid{'' if HAS_PHOTO else ' no-photo'}">
+      {f'<img class="portrait" src="img/photo.jpg" alt="{esc(home_meta["name"])}">' if HAS_PHOTO else ''}
       <div>
         {eyebrow}
         <h1>{esc(home_meta['name'])}</h1>
@@ -397,7 +395,7 @@ def build_home(projects):
 
 <section id="work">
   <div class="wrap">
-    <h2>Selected work</h2>
+    <h2>Research &amp; publications</h2>
     {"".join(cards)}
   </div>
 </section>
@@ -455,7 +453,7 @@ def build_project(p):
 """
     OUT_PROJECTS.mkdir(exist_ok=True)
     (OUT_PROJECTS / f"{p['slug']}.html").write_text(
-        page(esc(f"{p['title']} — Iraklis Bournazos"), esc(p["summary"][:150]), body,
+        page(esc(f"{p['title']} — {SITE_OWNER}"), esc(p["summary"][:150]), body,
              depth=1, canon=f"projects/{p['slug']}.html"),
         encoding="utf-8",
     )
@@ -464,8 +462,10 @@ def build_project(p):
 
 def build_cv():
     cv, _ = read(CONTENT / "cv.md")
-    qr = (ROOT / "img" / "qr.svg").read_text(encoding="utf-8")
-    qr = re.sub(r"<\?xml[^>]*\?>", "", qr).strip()
+    qr_file = ROOT / "img" / "qr.svg"
+    qr = re.sub(r"<\?xml[^>]*\?>", "", qr_file.read_text(encoding="utf-8")).strip() \
+        if qr_file.exists() else ""
+    phone = f"<b>Phone:</b> {esc(cv['phone'])} &nbsp;·&nbsp; " if cv.get("phone") else ""
 
     def entries(items):
         out = []
@@ -480,7 +480,7 @@ def build_cv():
         <div class="cv-when">{esc(e['when'])}</div>
         <div class="cv-body">
           <h3>{head}</h3>
-          <p class="cv-sub">{sub}{' · ' if sub else ''}{esc(e['place'])}</p>
+          <p class="cv-sub">{sub}{' · ' if sub and e.get('place') else ''}{esc(e.get('place', ''))}</p>
           {f'<ul>{bullets}</ul>' if bullets else ''}
           {f'<ul class="tight">{notes}</ul>' if notes else ''}
         </div>
@@ -518,26 +518,22 @@ def build_cv():
 
 <article class="cv">
 
-  <header class="cv-head">
-    <img class="cv-photo" src="img/photo.jpg" alt="">
+  <header class="cv-head{'' if HAS_PHOTO else ' no-photo'}">
+    {'<img class="cv-photo" src="img/photo.jpg" alt="">' if HAS_PHOTO else ''}
     <div class="cv-id">
       <h1>{esc(cv['name'])}</h1>
       <p class="cv-tagline">{esc(cv['tagline'])}</p>
       <p class="cv-contact screen-only">
         <b>Address:</b> {esc(cv['location'])}<br>
-        <b>Phone:</b> {esc(cv['phone'])} &nbsp;·&nbsp;
-        <b>Email:</b> <a href="mailto:{esc(cv['email'])}">{esc(cv['email'])}</a><br>
-        <b>LinkedIn:</b> <a href="https://{esc(cv['linkedin'])}">{esc(cv['linkedin'])}</a> &nbsp;·&nbsp;
-        <b>GitHub:</b> <a href="https://{esc(cv['github'])}">{esc(cv['github'])}</a>
+        {phone}<b>Email:</b> <a href="mailto:{esc(cv['email'])}">{esc(cv['email'])}</a><br>
+        <b>LinkedIn:</b> <a href="https://{esc(cv['linkedin'])}">{esc(cv['linkedin'])}</a>
         <span class="only-sm"><b>Personal page:</b>
           <a href="https://{esc(cv['site'])}">{esc(cv['site'])}</a></span>
       </p>
       <p class="cv-contact print-only">
         <b>Address:</b> {esc(cv['location'])} &nbsp;·&nbsp;
-        <b>Phone:</b> {esc(cv['phone'])}<br>
+        {phone}<b>Email:</b> <a href="mailto:{esc(cv['email'])}">{esc(cv['email'])}</a><br>
         <b>LinkedIn:</b> <a href="https://{esc(cv['linkedin'])}">{esc(cv['linkedin'])}</a> &nbsp;·&nbsp;
-        <b>Email:</b> <a href="mailto:{esc(cv['email'])}">{esc(cv['email'])}</a><br>
-        <b>GitHub:</b> <a href="https://{esc(cv['github'])}">{esc(cv['github'])}</a> &nbsp;·&nbsp;
         <b>Personal page:</b> <a href="https://{esc(cv['site'])}">{esc(cv['site'])}</a>
       </p>
     </div>
@@ -551,12 +547,13 @@ def build_cv():
 
   <section class="cv-section"><h2>Experience</h2>{entries(cv['experience'])}</section>
   <section class="cv-section"><h2>Education</h2>{entries(cv['education'])}</section>
-  <section class="cv-section"><h2>Academic projects &amp; competitions</h2>{projects}</section>
+  <section class="cv-section"><h2>Academic publications &amp; research</h2>{projects}</section>
+  {f'<section class="cv-section"><h2>Leadership &amp; extracurricular activities</h2>{entries(cv["leadership"])}</section>' if cv.get("leadership") else ''}
   <section class="cv-section"><h2>Skills &amp; languages</h2>{skills}</section>
 
   <section class="cv-section">
-    <h2>Awards &amp; scholarships</h2>
-    <ul class="tight cols2">{awards}</ul>
+    <h2>Awards &amp; achievements</h2>
+    <ul class="tight">{awards}</ul>
   </section>
 
 </article>

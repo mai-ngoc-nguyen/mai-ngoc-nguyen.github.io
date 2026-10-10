@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iraklis-bournazos.github.io/sitemap.xml
+Sitemap: https://mai-ngoc-nguyen.github.io/sitemap.xml
