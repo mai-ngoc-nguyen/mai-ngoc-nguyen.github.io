@@ -132,7 +132,7 @@ section:first-of-type { border-top: none; }
   height: 148px;
   border-radius: 50%;
   object-fit: cover;
-  object-position: 58% 30%;
+  object-position: center 30%;
   border: 1px solid var(--line);
   filter: saturate(0.96);
 }
@@ -561,7 +561,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   width: 118px; height: 118px;
   border-radius: 6px;
   object-fit: cover;
-  object-position: 58% 26%;
+  object-position: center 30%;
   display: block;
 }
 

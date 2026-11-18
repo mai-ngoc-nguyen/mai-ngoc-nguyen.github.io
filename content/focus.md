@@ -1,8 +1,8 @@
-## Diplomacy & Policy Research
+## Normative Power & Policy Research
 
-**Focus:** Policy Analysis, Research Writing, Middle Power Diplomacy, EU Digital Norms, Higher Education Policy, Global Governance.
+**Focus:** Policy Analysis, Normative Power, Middle Power Diplomacy, EU Digital Norms, Higher Education Policy, Global Governance.
 
-I lead and contribute to research projects on how international norms, diplomacy and security choices shape Vietnam's position in a fragmented world, presenting at academic forums and international conferences.
+I lead and contribute to research projects on how middle powers leverage normative power, niche diplomacy and security choices shape Vietnam's position in a fragmented world.
 
 ## Development Cooperation & Sustainability
 
