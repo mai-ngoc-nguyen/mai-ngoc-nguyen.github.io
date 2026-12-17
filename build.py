@@ -295,7 +295,8 @@ def build_home(projects):
     home_meta, home_body = read(CONTENT / "home.md")
     require(home_meta, ["name", "page_title", "description"], "content/home.md")
     _, focus_md = read_raw(CONTENT / "focus.md")
-    bg_meta, _ = read(CONTENT / "background.md")
+    edu_meta, _ = read(CONTENT / "Eduaction Background.md")
+    work_meta, _ = read(CONTENT / "Work Experience.md")
     contact_meta, contact_body = read(CONTENT / "contact.md")
 
     focus = ""
@@ -331,7 +332,8 @@ def build_home(projects):
       <div class="tags">{tags_html(p.get('tags'), p.get('muted_tags', []))}{more}</div>
     </{tag}>""")
 
-    edu = "".join(f"""
+    def render_entries(items):
+        return "".join(f"""
     <div class="edu-item">
       <div class="edu-when">{esc(e['when'])}</div>
       <div>
@@ -339,7 +341,10 @@ def build_home(projects):
         <p class="where">{where_html(e['where'])}</p>
         <p class="note">{md_inline(e['note'])}</p>
       </div>
-    </div>""" for e in bg_meta.get("entries", []))
+    </div>""" for e in items)
+
+    work_exp = render_entries(work_meta.get("entries", []))
+    edu = render_entries(edu_meta.get("entries", []))
 
     links = "".join(
         f'<a class="btn{" primary" if i == 0 else ""}" href="{l["url"]}">{esc(l["label"])}</a>'
@@ -400,9 +405,16 @@ def build_home(projects):
   </div>
 </section>
 
+<section id="experience">
+  <div class="wrap">
+    <h2>Work Experience</h2>
+    {work_exp}
+  </div>
+</section>
+
 <section id="background">
   <div class="wrap">
-    <h2>Background</h2>
+    <h2>Education</h2>
     {edu}
   </div>
 </section>
