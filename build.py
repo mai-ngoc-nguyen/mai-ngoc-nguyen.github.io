@@ -313,24 +313,28 @@ def build_home(projects):
                   f'<h4>{esc(title)}</h4>'
                   f'</div>'
                   f'<div class="focus-main">'
-                  f'{chip_html}{lede_html}'
+                  f'{chip_html}'
+                  f'<details class="item-details"><summary>View details</summary>'
+                  f'{lede_html}'
                   f'<div class="focus-body">{prose}</div>'
+                  f'</details>'
                   f'</div>'
                   f'</div>')
 
     cards = []
     for p in projects:
         href = f'projects/{p["slug"]}.html' if p["has_page"] else p.get("link", "")
-        tag = "a" if href else "div"
-        attr = f' href="{href}"' if href else ""
-        more = '<span class="more">Read more →</span>' if p["has_page"] else ""
+        more = f'<a class="more" href="{href}">Read more →</a>' if href else ""
         cards.append(f"""
-    <{tag} class="project"{attr}>
+    <div class="project">
       <p class="project-meta">{esc(p['meta'])}</p>
       <h3>{esc(p['title'])}</h3>
-      <p class="blurb">{md_inline(p['summary'])}</p>
+      <details class="item-details">
+        <summary>View details</summary>
+        <p class="blurb">{md_inline(p['summary'])}</p>
+      </details>
       <div class="tags">{tags_html(p.get('tags'), p.get('muted_tags', []))}{more}</div>
-    </{tag}>""")
+    </div>""")
 
     def render_entries(items):
         return "".join(f"""
@@ -339,7 +343,10 @@ def build_home(projects):
       <div>
         <h3>{esc(e['title'])}</h3>
         <p class="where">{where_html(e['where'])}</p>
-        <p class="note">{md_inline(e['note'])}</p>
+        <details class="item-details">
+          <summary>View details</summary>
+          <div class="note">{md(e['note'])}</div>
+        </details>
       </div>
     </div>""" for e in items)
 
