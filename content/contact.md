@@ -1,6 +1,6 @@
 ---
 links:
-  - label: Email me
+  - label: Contact me
     url: mailto:ngngocmai192.work@gmail.com
   - label: LinkedIn
     url: https://www.linkedin.com/in/ngngocmai192

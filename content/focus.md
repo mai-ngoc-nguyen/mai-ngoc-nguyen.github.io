@@ -1,17 +1,11 @@
-## Normative Power & Policy Research
+## Academic Research
 
-**Focus:** Policy Analysis, Normative Power, Middle Power Diplomacy, EU Digital Norms, Higher Education Policy, Global Governance.
+How can Global South countries advance digitization and digital transformation, unlocking inclusive development opportunities while safeguarding a robust and adaptive digital regulatory governance?
 
-I lead and contribute to research projects on how middle powers leverage normative power, niche diplomacy and security choices shape Vietnam's position in a fragmented world.
+# International Development
 
-## Development Cooperation & Sustainability
+Advance sustainable development across education and environmental sectors in Vietnam’s mountainous regions, combining hands-on project work under GIZ’s SAFE project with grassroots initiatives I founded and led, including FinLit and YBOPER.
 
-**Focus:** Sustainable Agriculture, Climate Finance, Agri-Photovoltaics, Coffee Value Chains, Stakeholder Engagement, TOR & Contract Negotiation.
+## Youth Leadership
 
-At GIZ Vietnam I worked on technical projects linking public-sector and international development partners, from cost estimation and Terms of Reference to policy monitoring and translation of technical dossiers.
-
-## Public Diplomacy & Youth Leadership
-
-**Focus:** Event Organization, Diplomatic Protocols, Public Diplomacy Programming, Bilateral & Multilateral Negotiation, Youth Education.
-
-From programs at the American Center of the U.S. Embassy to founding FinLit, a financial literacy program for Vietnamese students, I organize events and initiatives that bring people and institutions together.
+Selected as a DAV Leader of Cohort 49, spearheading community projects and mobilizing a network of 700+ students, alongside executing public diplomacy programming and high-level engagements at the U.S. Embassy and the United Nations
