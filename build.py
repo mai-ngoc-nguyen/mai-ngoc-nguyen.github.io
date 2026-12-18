@@ -39,7 +39,7 @@ def read(path):
     meta, body = {}, raw
     if raw.startswith("---"):
         _, fm, body = raw.split("---", 2)
-        meta = yaml.safe_load(fm) or {}
+        meta = yaml.safe_load(fm.replace("\t", " ")) or {}
     MD.reset()
     return meta, MD.convert(body.strip())
 
@@ -50,7 +50,7 @@ def read_raw(path):
     meta, body = {}, raw
     if raw.startswith("---"):
         _, fm, body = raw.split("---", 2)
-        meta = yaml.safe_load(fm) or {}
+        meta = yaml.safe_load(fm.replace("\t", " ")) or {}
     return meta, body.strip()
 
 
@@ -153,6 +153,9 @@ def page(title, description, body, depth=0, cv_page=False, canon="", head_extra=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
 <meta name="description" content="{description}">
 <link rel="canonical" href="{SITE_URL}/{canon}">
 <meta property="og:type" content="website">
@@ -295,30 +298,26 @@ def build_home(projects):
     home_meta, home_body = read(CONTENT / "home.md")
     require(home_meta, ["name", "page_title", "description"], "content/home.md")
     _, focus_md = read_raw(CONTENT / "focus.md")
-    edu_meta, _ = read(CONTENT / "Eduaction Background.md")
+    edu_path = CONTENT / "Education Background.md"
+    if not edu_path.exists():
+        edu_path = CONTENT / "Eduaction Background.md"
+    edu_meta, edu_body_md = read_raw(edu_path)
     work_meta, _ = read(CONTENT / "Work Experience.md")
     contact_meta, contact_body = read(CONTENT / "contact.md")
 
+    focus_images = [
+        ("img/academic-research.jpg", "#work"),
+        ("img/international-development.jpg", "#experience"),
+        ("img/Youth Leadership.PNG", "#experience"),
+    ]
     focus = ""
     for i, (title, chips, lede, prose) in enumerate(parse_focus(focus_md), start=1):
-        chip_html = ""
-        if chips:
-            chip_html = ('<ul class="chips">'
-                         + "".join(f"<li>{esc(c)}</li>" for c in chips)
-                         + "</ul>")
-        lede_html = "".join(f'<p class="focus-lede">{md_inline(l)}</p>' for l in lede)
+        img_path, link_href = focus_images[i - 1] if i <= len(focus_images) else ("img/photo.jpg", "#work")
         focus += (f'<div class="focus-card">'
-                  f'<div class="focus-head">'
-                  f'<span class="focus-num">{i:02d}</span>'
-                  f'<h4>{esc(title)}</h4>'
-                  f'</div>'
-                  f'<div class="focus-main">'
-                  f'{chip_html}'
-                  f'<details class="item-details"><summary>View details</summary>'
-                  f'{lede_html}'
+                  f'<img class="focus-img" src="{img_path}" alt="{esc(title)}">'
+                  f'<h4><span class="focus-num">{i:02d}</span> {esc(title)}</h4>'
                   f'<div class="focus-body">{prose}</div>'
-                  f'</details>'
-                  f'</div>'
+                  f'<a class="focus-link" href="{link_href}">View →</a>'
                   f'</div>')
 
     cards = []
@@ -336,71 +335,153 @@ def build_home(projects):
       <div class="tags">{tags_html(p.get('tags'), p.get('muted_tags', []))}{more}</div>
     </div>""")
 
-    def render_entries(items):
-        return "".join(f"""
-    <div class="edu-item">
-      <div class="edu-when">{esc(e['when'])}</div>
-      <div>
-        <h3>{esc(e['title'])}</h3>
-        <p class="where">{where_html(e['where'])}</p>
-        <details class="item-details">
-          <summary>View details</summary>
-          <div class="note">{md(e['note'])}</div>
-        </details>
-      </div>
-    </div>""" for e in items)
+    # --- Experience (Vertical Timeline) ---
+    timeline_items = []
+    for e in work_meta.get("entries", []):
+        inst = str(e.get("where", "")).split("·")[0].strip()
+        role_org = f'{esc(e["title"])} · {esc(inst)}' if inst else esc(e["title"])
+        timeline_items.append(f"""
+      <div class="timeline-item">
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <div class="timeline-when">{esc(e['when'])}</div>
+        <h3 class="timeline-title">{role_org}</h3>
+        <div class="timeline-desc">{md(e['note'])}</div>
+      </div>""")
+    work_timeline = f'<div class="timeline">{"".join(timeline_items)}</div>'
 
-    work_exp = render_entries(work_meta.get("entries", []))
-    edu = render_entries(edu_meta.get("entries", []))
+    # --- Education (White Card with Selected Coursework progress bars) ---
+    raw_edu_entries = edu_meta.get("entries", [])
+    if isinstance(raw_edu_entries, dict):
+        raw_edu_entries = [raw_edu_entries]
+    edu_entries_html = []
+    for e in raw_edu_entries:
+        edu_entries_html.append(f"""
+      <div class="edu-entry-block">
+        <div class="edu-school">{esc(e['where'])}</div>
+        <div class="edu-degree">{esc(e['title'])}</div>
+        <div class="edu-notes">{md(e['note'])}</div>
+      </div>""")
+
+    parsed_courses = []
+    for raw_cw in edu_meta.get("Selected Coursework", []):
+        m = re.match(r"^(.*?)\s*[—–-]\s*([0-9]+(?:\.[0-9]+)?)\s*/\s*10\s*$", str(raw_cw).strip())
+        if m:
+            cname, cscore = m.group(1).strip(), m.group(2).strip()
+            score_val = float(cscore)
+            pct = min(100.0, max(0.0, score_val * 10.0))
+        else:
+            cname, cscore, score_val, pct = str(raw_cw).strip(), "", 0.0, 0.0
+        parsed_courses.append((cname, cscore, score_val, pct))
+
+    parsed_courses.sort(key=lambda x: x[2], reverse=True)
+
+    coursework_items = []
+    for cname, cscore, _, pct in parsed_courses:
+        coursework_items.append(f"""
+        <div class="course-item">
+          <div class="course-header">
+            <span class="course-name">{esc(cname)}</span>
+            <span class="course-score">{esc(cscore)}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: {pct:.0f}%;"></div>
+          </div>
+        </div>""")
+    coursework_html = (f'<div class="coursework-label">SELECTED COURSEWORK</div>'
+                       f'<div class="coursework-list">{"".join(coursework_items)}</div>'
+                       if coursework_items else "")
+    edu_card = f'<div class="edu-card">{"".join(edu_entries_html)}{coursework_html}</div>'
+
+    # --- Parse Honors & Awards and Toolbox from edu_body_md ---
+    honors_rows, toolbox_rows = [], []
+    current_sec = None
+    for line in edu_body_md.splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        if re.match(r"^#\s*Honors", s, re.I):
+            current_sec = "honors"
+            continue
+        if re.match(r"^#\s*Toolbox", s, re.I):
+            current_sec = "toolbox"
+            continue
+        if current_sec == "honors" and s.startswith("- "):
+            item_txt = s[2:].strip()
+            yr, sep, desc = item_txt.partition(":")
+            if sep:
+                honors_rows.append(f"""
+        <div class="honor-row">
+          <div class="honor-year">{esc(yr.strip())}</div>
+          <div class="honor-desc">{md_inline(desc.strip())}</div>
+        </div>""")
+            else:
+                honors_rows.append(f"""
+        <div class="honor-row">
+          <div class="honor-year"></div>
+          <div class="honor-desc">{md_inline(item_txt)}</div>
+        </div>""")
+        elif current_sec == "toolbox":
+            toolbox_rows.append(f'<div class="toolbox-item">{md_inline(s)}</div>')
+
+    honors_list = f'<div class="honors-list">{"".join(honors_rows)}</div>'
+    toolbox_card = f'<div class="info-card toolbox-card">{"".join(toolbox_rows)}</div>'
 
     links = "".join(
         f'<a class="btn{" primary" if i == 0 else ""}" href="{l["url"]}">{esc(l["label"])}</a>'
         for i, l in enumerate(contact_meta.get("links", []))
     )
 
-    eyebrow = (f'<p class="eyebrow">{esc(home_meta["location"])}</p>'
-               if home_meta.get("location") else "")
+    greeting = (f'<p class="hero-greeting">{esc(home_meta["greeting"])}</p>'
+                if home_meta.get("greeting") else "")
     role = (f'<p class="role">{esc(home_meta["role"])}</p>'
             if home_meta.get("role") else "")
-    status = (f'<div class="status"><span class="dot"></span>'
+    status = (f'<div class="status-pill"><span class="dot"></span>'
               f'{md_inline(home_meta["status"])}</div>'
               if home_meta.get("status") else "")
 
-    cv_btns = ""
-    if home_meta.get("cv_button"):
-        cv_btns += (
-            '<a class="btn primary" href="cv.html?print=1">'
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-            ' stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
-            ' aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/>'
-            '<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>'
-            + esc(home_meta["cv_button"]) + '</a>')
-    if home_meta.get("cv_button_secondary"):
-        cv_btns += ('<a class="btn" href="cv.html">'
-                    + esc(home_meta["cv_button_secondary"]) + '</a>')
-    if cv_btns:
-        cv_btns = '<div class="hero-actions">' + cv_btns + '</div>'
+    orbit_tags = home_meta.get("orbit_tags") or ["Digital Politics", "Global South", "Sustainability"]
+    orbit_classes = ["pill-tl", "pill-r is-dark", "pill-bl"]
+    orbit_pills = "".join(
+        f'<span class="orbit-pill {orbit_classes[i]}">{esc(t)}</span>'
+        for i, t in enumerate(orbit_tags[:3])
+    )
+    hero_visual = (f"""
+      <div class="hero-visual">
+        <div class="orbit-ring">
+          <img class="portrait" src="img/photo.jpg" alt="{esc(home_meta["name"])}">
+          {orbit_pills}
+        </div>
+      </div>""" if HAS_PHOTO else "")
+
+    hero_actions = """
+        <div class="hero-links">
+          <a href="https://github.com/mai-ngoc-nguyen">GitHub</a>
+          <a href="https://www.linkedin.com/in/ngngocmai192">LinkedIn</a>
+          <a href="cv.html">View CV</a>
+        </div>"""
 
     body = f"""
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid{'' if HAS_PHOTO else ' no-photo'}">
-      {f'<img class="portrait" src="img/photo.jpg" alt="{esc(home_meta["name"])}">' if HAS_PHOTO else ''}
-      <div>
-        {eyebrow}
-        <h1>{esc(home_meta['name'])}</h1>
-        {role}
-        {home_body}
+      <div class="hero-left">
         {status}
-        {cv_btns}
+        {greeting}
+        <h1><span class="hero-title-underline">{esc(home_meta['name'])}</span></h1>
+        {role}
+        {hero_visual}
+        {hero_actions}
+      </div>
+      <div class="hero-right">
+        <div class="hero-bio">{home_body}</div>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="focus-section">
   <div class="wrap">
-    <h2>What I work on</h2>
+    <h2 class="focus-heading">What I work on</h2>
     <div class="focus">{focus}</div>
   </div>
 </section>
@@ -412,17 +493,33 @@ def build_home(projects):
   </div>
 </section>
 
-<section id="experience">
+<section id="experience" class="bg-grid-section">
   <div class="wrap">
-    <h2>Work Experience</h2>
-    {work_exp}
+    <div class="two-col-grid">
+      <div>
+        <h2>Experience</h2>
+        {work_timeline}
+      </div>
+      <div id="background">
+        <h2>Education</h2>
+        {edu_card}
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="background">
+<section id="honors" class="bg-grid-section">
   <div class="wrap">
-    <h2>Education</h2>
-    {edu}
+    <div class="two-col-grid">
+      <div>
+        <h2>Honors &amp; awards</h2>
+        {honors_list}
+      </div>
+      <div>
+        <h2>Toolbox</h2>
+        {toolbox_card}
+      </div>
+    </div>
   </div>
 </section>
 
