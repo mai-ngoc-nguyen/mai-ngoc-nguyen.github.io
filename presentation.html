@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mai Ngoc Nguyen — BLOCK71 Vietnam Interview Deck</title>
+  <title>Mai Ngoc Nguyen — BLOCK71 Vietnam Programme Executive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-soft: #263348;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #f59e0b;
-      --border: rgba(148, 163, 184, 0.2);
-      --radius: 18px;
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-soft: #eef4f2;
+      --text: #14221e;
+      --muted: #526660;
+      --accent: #0f5f52;
+      --accent-soft: rgba(15, 95, 82, 0.09);
+      --accent-warm: #c96f32;
+      --border: rgba(20, 34, 30, 0.12);
+      --radius: 20px;
+      --shadow: 0 18px 40px -20px rgba(15, 95, 82, 0.18);
       --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -28,33 +33,33 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.14), transparent 35%),
-                  radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.1), transparent 35%),
+      background: radial-gradient(circle at 88% 12%, rgba(15, 95, 82, 0.08), transparent 36%),
+                  radial-gradient(circle at 12% 88%, rgba(201, 111, 50, 0.07), transparent 36%),
                   var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Progress bar */
+    /* Progress Bar */
     .progress-wrap {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 4px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(15, 95, 82, 0.1);
       z-index: 100;
     }
 
     .progress-bar {
       height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 33.33%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
       transition: width var(--transition);
     }
 
-    /* Deck container */
+    /* Deck & Slides */
     .deck {
       position: relative;
       width: 100%;
@@ -65,12 +70,12 @@
       position: absolute;
       inset: 0;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      padding: 4.5rem 7vw 5.5rem;
+      padding: 3.5rem 6vw 5rem;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(24px) scale(0.985);
+      transform: translateY(20px) scale(0.988);
       transition: opacity var(--transition), transform var(--transition);
     }
 
@@ -81,146 +86,77 @@
     }
 
     .slide-inner {
-      max-width: 1060px;
+      max-width: 1120px;
       width: 100%;
-      margin: 0 auto;
     }
 
+    /* Typography */
     .eyebrow {
-      display: inline-block;
-      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 5.2vw, 4.2rem);
-      line-height: 1.08;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 1.15rem;
-    }
-
-    h2 {
-      font-size: clamp(1.8rem, 3.4vw, 2.75rem);
-      line-height: 1.15;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.75rem;
-    }
-
-    .subtitle {
-      font-size: clamp(1.08rem, 1.8vw, 1.35rem);
-      color: var(--muted);
-      line-height: 1.6;
-      max-width: 720px;
-    }
-
-    .highlight {
-      color: var(--accent);
-    }
-
-    .highlight-amber {
-      color: var(--accent-2);
-    }
-
-    /* Grids & Cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: rgba(30, 41, 59, 0.78);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem 1.6rem;
-      backdrop-filter: blur(10px);
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .card-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--accent-2);
-    }
-
-    .card h3 {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 0.98rem;
-      line-height: 1.6;
-      color: #cbd5e1;
-    }
-
-    .stat {
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      font-weight: 800;
+      text-transform: uppercase;
       color: var(--accent);
-      line-height: 1;
+      background: var(--accent-soft);
+      border: 1px solid rgba(15, 95, 82, 0.2);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
     }
 
-    .quote-box {
-      margin-top: 1.5rem;
-      padding: 1.25rem 1.5rem;
-      border-left: 4px solid var(--accent-2);
-      background: rgba(245, 158, 11, 0.08);
-      border-radius: 0 12px 12px 0;
-      font-size: 1.05rem;
-      line-height: 1.6;
-      color: #e2e8f0;
-    }
-
-    .list-clean {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .list-clean li {
-      position: relative;
-      padding-left: 1.4rem;
-      font-size: 1rem;
-      line-height: 1.55;
-      color: #cbd5e1;
-    }
-
-    .list-clean li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.58rem;
+    .eyebrow-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--accent);
     }
 
-    /* Pill Row */
-    .pills {
+    h1, h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      line-height: 1.06;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.3vw, 2.75rem);
+      line-height: 1.12;
+      margin-bottom: 1.4rem;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .warm-text {
+      color: var(--accent-warm);
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    /* Slide 1 Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .meta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
@@ -228,21 +164,246 @@
     }
 
     .pill {
-      padding: 0.45rem 0.9rem;
+      padding: 0.48rem 0.95rem;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
       font-size: 0.88rem;
-      color: #e2e8f0;
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: 0 4px 12px -8px rgba(0,0,0,0.12);
     }
 
-    /* Navigation Footer */
+    .portrait-card {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .portrait-frame {
+      width: min(360px, 100%);
+      aspect-ratio: 4 / 5;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border: 6px solid var(--surface);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .portrait-badge {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 10px 20px -10px rgba(15, 95, 82, 0.55);
+    }
+
+    /* Slide 2 Layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-highlight {
+      background: var(--surface-soft);
+      border-color: rgba(15, 95, 82, 0.22);
+    }
+
+    .card-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-warm);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.95rem;
+      line-height: 1.52;
+      color: var(--muted);
+    }
+
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.56rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .clean-list strong {
+      color: var(--text);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .mini-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.32rem 0.7rem;
+      border-radius: 8px;
+    }
+
+    .visual-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .photo-box {
+      flex: 1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 4px solid var(--surface);
+      box-shadow: var(--shadow);
+      background: var(--surface-soft);
+      min-height: 220px;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Slide 3 Layout */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .pillar-num {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pillar-card p {
+      font-size: 0.94rem;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .banner-photo-row {
+      display: grid;
+      grid-template-columns: 0.9fr 1.6fr;
+      gap: 1.25rem;
+      align-items: center;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .banner-img {
+      height: 145px;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-copy {
+      padding: 1.25rem 1.75rem;
+    }
+
+    .banner-copy p {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.28rem;
+      line-height: 1.42;
+      font-style: italic;
+    }
+
+    /* Footer Navigation */
     .nav {
       position: fixed;
-      bottom: 1.5rem;
+      bottom: 1.35rem;
       left: 0;
       right: 0;
-      padding: 0 7vw;
+      padding: 0 6vw;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -250,55 +411,31 @@
       pointer-events: none;
     }
 
-    .nav-group {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      pointer-events: auto;
-    }
-
     .counter {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.06em;
       pointer-events: auto;
     }
 
-    button {
-      background: rgba(30, 41, 59, 0.9);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.55rem 0.95rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, transform 0.15s;
-    }
-
-    button:hover:not(:disabled) {
-      background: var(--surface-soft);
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    button:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: auto;
     }
 
     .dots {
       display: flex;
-      gap: 0.45rem;
-      margin: 0 0.5rem;
+      gap: 0.4rem;
+      margin-right: 0.5rem;
     }
 
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.35);
+      background: rgba(15, 95, 82, 0.25);
       border: none;
       padding: 0;
       cursor: pointer;
@@ -310,17 +447,43 @@
       background: var(--accent);
     }
 
-    @media (max-width: 860px) {
+    button.nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button.nav-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    button.nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 880px) {
       .slide {
-        padding: 3.5rem 6vw 5.5rem;
         overflow-y: auto;
-        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 3rem 6vw 5.5rem;
       }
-      .grid-2, .grid-3 {
+      .hero-grid, .split-grid, .grid-3, .banner-photo-row {
         grid-template-columns: 1fr;
       }
-      .dots {
-        display: none;
+      .portrait-frame {
+        max-width: 260px;
+      }
+      .banner-img {
+        height: 160px;
       }
     }
   </style>
@@ -328,173 +491,131 @@
 <body>
   <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
-  <main class="deck" id="deck">
-    <!-- Slide 1: Title -->
+  <main class="deck">
+    <!-- SLIDE 1: Title -->
     <section class="slide active" id="s1">
       <div class="slide-inner">
-        <span class="eyebrow">BLOCK71 Vietnam · Programme Executive</span>
-        <h1>Hi, I’m <span class="highlight">Mai Ngoc Nguyen</span></h1>
-        <p class="subtitle">
-          A dynamic International Relations graduate bringing policy thinking,
-          multi-stakeholder execution, and <span class="highlight-amber">120% energy</span>
-          to build Vietnam’s startup ecosystem with BLOCK71.
-        </p>
-        <div class="pills">
-          <span class="pill">Diplomatic Academy of Vietnam</span>
-          <span class="pill">GIZ Vietnam Experience</span>
-          <span class="pill">Stakeholder Engagement</span>
-          <span class="pill">Ready to Relocate · HCMC</span>
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Job Interview Presentation</span>
+            <h1>B71’s <span class="accent-text">Program Executive</span> Application</h1>
+            <p class="subtitle">
+              Bringing cross-sector program execution, stakeholder coordination, and
+              adaptable energy to support founders in BLOCK71 Vietnam’s startup ecosystem.
+            </p>
+            <div class="meta-row">
+              <span class="pill">Mai Ngoc Nguyen</span>
+              <span class="pill">B.A. International Relations · DAV</span>
+              <span class="pill">ngngocmai192.work@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img src="img/photo.jpg" alt="Mai Ngoc Nguyen portrait" />
+            </div>
+            <div class="portrait-badge">Ready to Build · HCMC</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 2: Who Am I? -->
+    <!-- SLIDE 2: Who am I? -->
     <section class="slide" id="s2">
       <div class="slide-inner">
-        <span class="eyebrow">01 · Who Am I?</span>
-        <h2>Policy foundations meets <span class="highlight">120% execution</span></h2>
-        <div class="grid-2">
-          <div class="card">
-            <span class="card-tag">Academic & Cross-Sector Background</span>
-            <h3>Mai, or Mai Ngoc</h3>
-            <p>
-              Graduate from the <strong>Diplomatic Academy of Vietnam</strong> with a strong
-              understanding of public policy—its goals, priorities, and implementation approaches—paired
-              with hands-on, cross-sector experience across international organizations and universities.
-            </p>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> 02 · Who am I?</span>
+        <h2>Policy rigor, <span class="accent-text">hands-on execution</span> & real energy</h2>
+
+        <div class="split-grid">
+          <div class="cards-stack">
+            <div class="card">
+              <span class="card-label">Academic & Professional Background</span>
+              <h3>Diplomatic Academy of Vietnam · GIZ · U.S. Embassy</h3>
+              <ul class="clean-list">
+                <li><strong>Education:</strong> B.A. in International Relations, DAV (2022–2026) — <strong>GPA 3.9/4.0 (Top 1%, 5th/397)</strong>, Cohort 49 Student Leader.</li>
+                <li><strong>GIZ Vietnam (Technical Intern):</strong> Supported regional SAFE & AgriCRF-VN initiatives with government and international partners.</li>
+                <li><strong>U.S. Embassy Hanoi (Public Diplomacy):</strong> Led innovation & community programs (FinTech Panel 2025, Friendship Festival).</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="card-label">Key Competencies & Expertise</span>
+              <div class="tag-row">
+                <span class="mini-tag">Stakeholder Engagement</span>
+                <span class="mini-tag">Event Management</span>
+                <span class="mini-tag">ToR & Cost Estimation</span>
+                <span class="mini-tag">Policy & Data Analysis (SPSS/R)</span>
+                <span class="mini-tag">English (C1) · French (B1)</span>
+              </div>
+            </div>
+
+            <div class="card card-highlight">
+              <span class="card-label">Beyond My CV</span>
+              <p style="font-size: 0.98rem; line-height: 1.55; color: var(--text);">
+                I am a very <strong>dynamic, enthusiastic, and funny girl</strong>—someone who brings warmth, humor, and 120% commitment to every team and project.
+              </p>
+            </div>
           </div>
-          <div class="card">
-            <span class="card-tag">Beyond the CV</span>
-            <h3>Dynamic, Enthusiastic, All-In</h3>
-            <div class="stat">120%</div>
-            <p>
-              In every sector of my life, I show up fully. I bring curiosity, ownership, and
-              energy to every team, project, and challenge I take on.
-            </p>
+
+          <div class="visual-column">
+            <div class="photo-box">
+              <img src="img/Youth Leadership.PNG" alt="Youth Leadership & Public Diplomacy" />
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Slide 3: Why I Fit -->
+    <!-- SLIDE 3: Why B71 -->
     <section class="slide" id="s3">
       <div class="slide-inner">
-        <span class="eyebrow">02 · Why I Fit</span>
-        <h2>Built to execute <span class="highlight">complex, people-first</span> programs</h2>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> 03 · Why BLOCK71?</span>
+        <h2>Where <span class="accent-text">purpose</span> meets fast early-career growth</h2>
+
         <div class="grid-3">
-          <div class="card">
-            <span class="card-tag">01 · Project Management</span>
-            <h3>Structured Delivery</h3>
+          <div class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>Company’s Mission</h3>
             <p>
-              Supported regional GIZ development projects including
-              <em>Climate Risk Financing for the Agricultural Sector</em> and
-              <em>Agriculture Trade II in the ASEAN Region</em>.
-            </p>
-            <p>
-              Hands-on with <strong>programme proposals, concept notes, budgets, and implementation plans</strong>.
+              <strong>Bring ideas into reality.</strong> I’m deeply drawn to BLOCK71’s mission to accompany startup founders—turning early concepts into tangible, sustainable impact.
             </p>
           </div>
-          <div class="card">
-            <span class="card-tag">02 · Stakeholder Engagement</span>
-            <h3>Cross-Sector Connector</h3>
-            <p>
-              Connected and worked directly with <strong>government agencies, universities, and regional partners</strong>
-              to keep multi-party initiatives aligned and moving forward.
-            </p>
-          </div>
-          <div class="card">
-            <span class="card-tag">03 · High Adaptability</span>
-            <h3>Multi-Function Performer</h3>
-            <p>
-              Thrives in fast-changing conditions, manages competing priorities smoothly,
-              and steps up to implement challenging tasks with reliability.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Slide 4: Why B71 - The Startup Reality -->
-    <section class="slide" id="s4">
-      <div class="slide-inner">
-        <span class="eyebrow">03 · Why BLOCK71?</span>
-        <h2>A dynamic startup environment—<span class="highlight-amber">both sides</span> of the coin</h2>
-        <div class="grid-2">
-          <div class="card">
-            <span class="card-tag" style="color: #f87171;">The Challenge (Disadvantage)</span>
-            <h3>Heavy Workload & Multiple Priorities</h3>
-            <ul class="list-clean">
-              <li>A high volume of parallel deliverables across events, operations, and founder support.</li>
-              <li>Requires constantly balancing multiple priorities and wearing different hats.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <span class="card-tag" style="color: #34d399;">The Opportunity (Advantage)</span>
-            <h3>Accelerated Early-Career Growth</h3>
-            <ul class="list-clean">
-              <li>Direct exposure to diverse stakeholders and multi-functional work every day.</li>
-              <li>Forces rapid adaptability—helping me <strong>grow fast in the early stage of my career</strong>.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="quote-box">
-          I don’t just want a comfortable role—I want an environment that stretches my capacity and accelerates my learning curve.
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 5: Why B71 - Purpose & Long-Term Vision -->
-    <section class="slide" id="s5">
-      <div class="slide-inner">
-        <span class="eyebrow">04 · Vision & Alignment</span>
-        <h2>Turning ideas into reality with <span class="highlight">NUS’s innovation network</span></h2>
-        <div class="grid-2">
-          <div class="card">
-            <span class="card-tag">My Mission at B71</span>
-            <h3>Accompanying Startup Founders</h3>
+          <div class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Program Executive Fit</h3>
             <p>
-              My wish is to stand alongside startup founders as they <strong>bring ideas into reality</strong>—helping
-              build the community, partnerships, and operational backbone that turn early concepts into lasting ventures.
+              From running embassy panels and GIZ project coordination to founding <strong>FinLit & YBOPER</strong>, I can contribute immediately to operations while sharpening my ecosystem-building skills.
             </p>
           </div>
-          <div class="card">
-            <span class="card-tag">Long-Term Horizon</span>
-            <h3>Pathway to NUS & LKYSPP</h3>
+
+          <div class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Cross-Border Collaboration</h3>
             <p>
-              Connecting with <strong>NUS’s innovation network</strong> aligns directly with my long-term goal:
-              working or studying at the <strong>Lee Kuan Yew School of Public Policy (LKYSPP)</strong>,
-              bridging public policy and innovation across Southeast Asia.
+              Working with diverse stakeholders across multiple functions demands rapid adaptability—an environment that pushes me to <strong>grow fast in the early stage of my career</strong>.
             </p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Slide 6: Closing -->
-    <section class="slide" id="s6">
-      <div class="slide-inner" style="text-align: center;">
-        <span class="eyebrow">Thank You</span>
-        <h1 style="max-width: 820px; margin: 0 auto 1.25rem;">
-          Ready to build with <span class="highlight">BLOCK71 Vietnam</span>
-        </h1>
-        <p class="subtitle" style="margin: 0 auto 2.25rem;">
-          Policy-grounded. Execution-driven. Ready to bring 120% to your founders and team.
-        </p>
-        <div class="pills" style="justify-content: center;">
-          <span class="pill">Mai Ngoc Nguyen</span>
-          <span class="pill">ngngocmai192.work@gmail.com</span>
-          <span class="pill">Questions & Discussion</span>
+        <div class="banner-photo-row">
+          <img class="banner-img" src="img/international-development.jpg" alt="International Development & Collaboration" />
+          <div class="banner-copy">
+            <p>
+              “Ready to connect founders, partners, and ideas—and give 120% to grow alongside BLOCK71 Vietnam.”
+            </p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <nav class="nav" aria-label="Slide navigation">
-    <div class="counter" id="counter">1 / 6</div>
-    <div class="dots" id="dots"></div>
-    <div class="nav-group">
-      <button id="prevBtn" aria-label="Previous slide">← Prev</button>
-      <button id="nextBtn" aria-label="Next slide">Next →</button>
+    <div class="counter" id="counter">1 / 3</div>
+    <div class="nav-controls">
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="prevBtn" aria-label="Previous slide">← Prev</button>
+      <button class="nav-btn" id="nextBtn" aria-label="Next slide">Next →</button>
     </div>
   </nav>
 
@@ -502,29 +623,24 @@
     const slides = Array.from(document.querySelectorAll('.slide'));
     const progressBar = document.getElementById('progressBar');
     const counter = document.getElementById('counter');
-    const dotsContainer = document.getElementById('dots');
+    const dotsWrap = document.getElementById('dots');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
 
     let current = 0;
 
-    // Build pagination dots
-    slides.forEach((_, idx) => {
+    slides.forEach((_, i) => {
       const dot = document.createElement('button');
-      dot.className = 'dot' + (idx === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
-      dot.addEventListener('click', () => goTo(idx));
-      dotsContainer.appendChild(dot);
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
     });
-    const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+    const dots = Array.from(dotsWrap.querySelectorAll('.dot'));
 
     function updateUI() {
-      slides.forEach((slide, idx) => {
-        slide.classList.toggle('active', idx === current);
-      });
-      dots.forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === current);
-      });
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
       counter.textContent = `${current + 1} / ${slides.length}`;
       progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
       prevBtn.disabled = current === 0;
@@ -536,19 +652,17 @@
       }
     }
 
-    function goTo(index) {
-      if (index < 0 || index >= slides.length) return;
-      current = index;
+    function goTo(i) {
+      if (i < 0 || i >= slides.length) return;
+      current = i;
       updateUI();
     }
 
     function readHash() {
-      const match = window.location.hash.match(/^#s(\d+)$/);
-      if (match) {
-        const idx = parseInt(match[1], 10) - 1;
-        if (idx >= 0 && idx < slides.length) {
-          current = idx;
-        }
+      const m = window.location.hash.match(/^#s(\d+)$/);
+      if (m) {
+        const idx = parseInt(m[1], 10) - 1;
+        if (idx >= 0 && idx < slides.length) current = idx;
       }
       updateUI();
     }
@@ -563,10 +677,6 @@
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
         goTo(current - 1);
-      } else if (e.key === 'Home') {
-        goTo(0);
-      } else if (e.key === 'End') {
-        goTo(slides.length - 1);
       }
     });
 
